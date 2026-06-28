@@ -1,0 +1,67 @@
+{
+  "visuals": [
+    {
+      "id": "sop-ui",
+      "title": "Antigravity SOP 首页视觉稿",
+      "description": "展示首页应呈现为流程图工作台，而不是纯文字说明。",
+      "group": "ui",
+      "url": "/visuals/sop-ui.jpg"
+    },
+    {
+      "id": "skill-ui",
+      "title": "Skill 库页面视觉稿",
+      "description": "展示三个 Skill 的输入、输出、约束和适用阶段。",
+      "group": "ui",
+      "url": "/visuals/skill-ui.jpg"
+    },
+    {
+      "id": "case-ui",
+      "title": "案例详情页视觉稿",
+      "description": "展示项目步骤、时间线、文件和结果预览。",
+      "group": "ui",
+      "url": "/visuals/case-ui.jpg"
+    },
+    {
+      "id": "zq-slide-01",
+      "title": "子虔：投资逻辑总览页",
+      "description": "从 CAD 工具升级为设计 Copilot 的核心投资逻辑输出页。",
+      "group": "zq",
+      "url": "/visuals/zq-slide-01.jpg"
+    },
+    {
+      "id": "zq-slide-04",
+      "title": "子虔：CAD 云化 + AI 化路径",
+      "description": "展示行业技术演进和公司承接逻辑。",
+      "group": "zq",
+      "url": "/visuals/zq-slide-04.jpg"
+    },
+    {
+      "id": "zq-slide-12",
+      "title": "子虔：产品成熟度路线图",
+      "description": "展示从资料池到公司能力判断的页面产出。",
+      "group": "zq",
+      "url": "/visuals/zq-slide-12.jpg"
+    },
+    {
+      "id": "yhy-slide-01",
+      "title": "扬贺扬：核心投资逻辑页",
+      "description": "展示 2D NAND 投资主逻辑和支撑子逻辑。",
+      "group": "yhy",
+      "url": "/visuals/yhy-slide-01.jpg"
+    },
+    {
+      "id": "yhy-slide-04",
+      "title": "扬贺扬：需求刚性证明页",
+      "description": "展示行业需求、替代边界和客户侧证据。",
+      "group": "yhy",
+      "url": "/visuals/yhy-slide-04.jpg"
+    },
+    {
+      "id": "yhy-slide-13",
+      "title": "扬贺扬：公司能力画像页",
+      "description": "展示公司为何能承接行业窗口。",
+      "group": "yhy",
+      "url": "/visuals/yhy-slide-13.jpg"
+    }
+  ]
+}

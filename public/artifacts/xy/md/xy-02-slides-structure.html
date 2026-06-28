@@ -1,0 +1,528 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="" xml:lang="">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>xy-02-slides-structure</title>
+  <style>
+    /* Default styles provided by pandoc.
+    ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+    */
+    code{white-space: pre-wrap;}
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: min(4vw, 1.5em);}
+    div.column{flex: auto; overflow-x: auto;}
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+    .display.math{display: block; text-align: center; margin: 0.5rem auto;}
+  </style>
+  <link rel="stylesheet" href="D:\OpenAI\Codex\IM AI\replit_ready_app_next\public\artifacts\md-print.css" />
+</head>
+<body>
+<h1 id="行云项目立项报告-slides-框架-v3-自然高密度版">行云项目立项报告
+Slides 框架 v3 自然高密度版</h1>
+<h2 id="报告结构">0. 报告结构</h2>
+<p>报告按 28 个主页面 + 8 个插入页面组织，沿着“需求侧 → 模型侧 → 芯片侧
+→ 行云产品与团队 → 财务估值 → 风险收敛”的 storyline
+展开。行业部分证明窗口，产品和公司部分证明行云承接能力，财务和风险部分收敛投资判断。插入页
+11.1-11.4 承接上一代 AI 芯片路线复盘与内存-计算新战场，插入页 20.1-20.4
+承接产品硬件端、软件端、CUDA 兼容和商业方案壁垒。</p>
+<h2 id="页面目录">1. 页面目录</h2>
+<table>
+<colgroup>
+<col style="width: 2%" />
+<col style="width: 6%" />
+<col style="width: 35%" />
+<col style="width: 28%" />
+<col style="width: 12%" />
+<col style="width: 15%" />
+</colgroup>
+<thead>
+<tr>
+<th>页码</th>
+<th>章节</th>
+<th>结论式标题</th>
+<th>核心内容</th>
+<th>主图形式</th>
+<th>关键事实</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>总论</td>
+<td>行云卡位 AI 原生推理算力，价值来自低成本有效算力缺口</td>
+<td>五条主逻辑和一条因果链</td>
+<td>五逻辑环形图</td>
+<td>V4 五条主逻辑</td>
+</tr>
+<tr>
+<td>2</td>
+<td>总论</td>
+<td>需求、模型、芯片三侧同向变化，推理硬件进入资源重配阶段</td>
+<td>应用负载、模型优化、供给约束共同驱动</td>
+<td>三层因果链图</td>
+<td>V4、综合材料、teaser</td>
+</tr>
+<tr>
+<td>3</td>
+<td>行业</td>
+<td>Agent 使推理从短会话进入常驻、多并发、长上下文负载</td>
+<td>Chat 与 Agent 的资源占用差异</td>
+<td>Chat/Agent 对比图</td>
+<td>teaser、综合材料</td>
+</tr>
+<tr>
+<td>4</td>
+<td>行业</td>
+<td>KV Cache 常驻把容量变成推理基础设施的核心约束</td>
+<td>权重、KV、上下文、并发的容量关系</td>
+<td>容量增长示意图</td>
+<td>技术 Q&amp;A、V4</td>
+</tr>
+<tr>
+<td>5</td>
+<td>行业</td>
+<td>模型企业共同优化 KV 和稀疏化，芯片需求转向容量扩容和带宽稀疏化</td>
+<td>DeepSeek、智谱、Kimi、MiniMax、千问动作</td>
+<td>模型企业动作矩阵</td>
+<td>teaser、V4</td>
+</tr>
+<tr>
+<td>6</td>
+<td>行业</td>
+<td>MoE 改变权重与带宽关系，大容量低成本介质进入甜点区</td>
+<td>MoE 总参数、激活参数、带宽需求</td>
+<td>MoE 资源结构图</td>
+<td>综合材料、现场访谈</td>
+</tr>
+<tr>
+<td>7</td>
+<td>行业</td>
+<td>PD 分离和 MTP 使推理集群走向异构资源组织</td>
+<td>Prefill、Decode、KV、MTP 资源画像</td>
+<td>负载分层图</td>
+<td>现场访谈、上会报告</td>
+</tr>
+<tr>
+<td>8</td>
+<td>行业</td>
+<td>推理芯片评价体系从峰值算力转向系统有效吞吐</td>
+<td>TTF、TPS、并发、上下文、SLO、单位 token 成本</td>
+<td>指标仪表盘</td>
+<td>V4、现场访谈</td>
+</tr>
+<tr>
+<td>9</td>
+<td>行业</td>
+<td>HBM/CoWoS/先进制程路线服务高端需求，成本敏感推理需要第二供给路径</td>
+<td>高端闭环路线与开放微节点路线</td>
+<td>双路径对比图</td>
+<td>综合材料、外部 H200 规格</td>
+</tr>
+<tr>
+<td>10</td>
+<td>行业</td>
+<td>大容量低成本微节点具备重构 AI 推理硬件形态的机会</td>
+<td>超节点、微节点、企业私有云/AIDC</td>
+<td>路线定位图</td>
+<td>尽调版公司介绍、综合材料</td>
+</tr>
+<tr>
+<td>11.1</td>
+<td>行业/公司</td>
+<td>上一轮 AI 芯片玩家的动态揭示同质化、PPAC 与商业化困境</td>
+<td>上一代路径复盘：同质化竞争、替代式追赶、供给链约束、小芯片壁垒、商业化困境</td>
+<td>六模块复盘图</td>
+<td>现场访谈、综合材料</td>
+</tr>
+<tr>
+<td>11.2</td>
+<td>行业/公司</td>
+<td>上一代推理卡多由训练卡降维而来，存量架构牵引限制 LLM 适配</td>
+<td>产业链抄作业、推理卡产品路径、跟随式转向风险</td>
+<td>路径复盘 + Ascend 310/910 对比</td>
+<td>现场访谈、公开产品规格</td>
+</tr>
+<tr>
+<td>11.3</td>
+<td>行业/公司</td>
+<td>内存-计算芯片进入新战场，Token 成本由容量和带宽共同决定</td>
+<td>权重固定占用、KV Cache 动态占用、容量与带宽权衡</td>
+<td>权重/KV 容量结构图</td>
+<td>技术 Q&amp;A、综合材料</td>
+</tr>
+<tr>
+<td>11.4</td>
+<td>行业/公司</td>
+<td>LLM 推理芯片需要在容量、带宽、互联与算力之间做系统级 Tradeoff</td>
+<td>内存容量尺度、Token 质量、带宽成本、互联带宽权衡</td>
+<td>容量-带宽坐标图</td>
+<td>现场访谈、综合材料</td>
+</tr>
+<tr>
+<td>11</td>
+<td>公司</td>
+<td>行云从真实推理负载反推硬件资源配比</td>
+<td>prefill/decode/KV/MoE/MTP 到硬件资源</td>
+<td>负载到资源映射图</td>
+<td>V4、现场访谈</td>
+</tr>
+<tr>
+<td>12</td>
+<td>公司</td>
+<td>LPDDR/未来 NAND 分层显存形成容量成本优势</td>
+<td>HBM、LPDDR、NAND 的成本和角色</td>
+<td>显存介质阶梯图</td>
+<td>综合材料、teaser</td>
+</tr>
+<tr>
+<td>13</td>
+<td>公司</td>
+<td>成熟制程、标准封装与 8nm 量产口径共同支撑供给弹性</td>
+<td>工艺、封装、LPDDR、基板、封测</td>
+<td>供应链路径图</td>
+<td>teaser、技术 Q&amp;A、现场访谈</td>
+</tr>
+<tr>
+<td>14</td>
+<td>公司</td>
+<td>PB100/PB200 以大显存、标准 PCIe 和 CUDA 兼容形成产品入口</td>
+<td>PB100/PB200 单卡规格</td>
+<td>产品规格表</td>
+<td>GPU 产品介绍</td>
+</tr>
+<tr>
+<td>15</td>
+<td>公司</td>
+<td>分布式高性能访存架构把容量、带宽和互联扩展做成硬件端壁垒</td>
+<td>从单卡到集群</td>
+<td>产品矩阵图</td>
+<td>GPU 产品介绍、行云简介</td>
+</tr>
+<tr>
+<td>16</td>
+<td>公司</td>
+<td>单卡/双卡本地满血与微节点集群共同打开独特市场入口</td>
+<td>H200 vs PB100 微节点对比</td>
+<td>对比表 + 敏感性变量</td>
+<td>现场访谈</td>
+</tr>
+<tr>
+<td>17</td>
+<td>公司</td>
+<td>CUDA 深度兼容降低客户迁移门槛</td>
+<td>XYCuda、CUDA C/PTX、库、框架、工具</td>
+<td>软件栈分层图</td>
+<td>产品资料、竞品对比、上会报告</td>
+</tr>
+<tr>
+<td>18</td>
+<td>公司</td>
+<td>编译器、算子和 profiling 工具链把硬件规格转化为可用性能</td>
+<td>Kernel、Compiler、Runtime、Profiler</td>
+<td>工具链闭环图</td>
+<td>leader 简历、现场访谈</td>
+</tr>
+<tr>
+<td>19</td>
+<td>公司</td>
+<td>推理软件 Infra 组织 PD、KV、MoE、MTP 和多任务驻留</td>
+<td>调度闭环与 SLO</td>
+<td>推理调度图</td>
+<td>现场访谈、V4</td>
+</tr>
+<tr>
+<td>20.1</td>
+<td>公司</td>
+<td>产品硬件端壁垒来自分布式封装、独立内存通道和 Substrate 统一互联</td>
+<td>传统芯片架构 vs 行云分布式高性能访存架构</td>
+<td>硬件架构对比图</td>
+<td>综合材料、产品资料</td>
+</tr>
+<tr>
+<td>20.2</td>
+<td>公司</td>
+<td>产品软件端壁垒来自 CUDA 层 SDK 全套工具链与框架接入</td>
+<td>应用、模型、算法、芯片之间的软件栈</td>
+<td>软件栈分层图</td>
+<td>上会报告、产品资料</td>
+</tr>
+<tr>
+<td>20.3</td>
+<td>公司</td>
+<td>CUDA 兼容需要顶层设计牵引驱动、运行时、编译器和加速库协同</td>
+<td>基础软件、编译工具、加速计算库全套对标</td>
+<td>CUDA 兼容模块图</td>
+<td>上会报告、竞品对比</td>
+</tr>
+<tr>
+<td>20.4</td>
+<td>公司</td>
+<td>两代产品分别服务成本优先与质量优先场景，形成商业分层</td>
+<td>第一代 LPDDR 成本优先、第二代高带宽质量优先</td>
+<td>两代产品规划表</td>
+<td>综合材料、公司规划</td>
+</tr>
+<tr>
+<td>20</td>
+<td>公司</td>
+<td>竞品差异集中在大显存、CUDA 迁移和软硬件共定义</td>
+<td>NVIDIA、华为、国产 GPU、纯软件 Infra</td>
+<td>路线竞争矩阵</td>
+<td>竞品对比、现场访谈</td>
+</tr>
+<tr>
+<td>21</td>
+<td>公司</td>
+<td>褐蚁 POC 验证本地高质量模型路径</td>
+<td>DeepSeek/Kimi/Qwen 本地运行</td>
+<td>POC 证据链</td>
+<td>尽调版公司介绍、HEYI</td>
+</tr>
+<tr>
+<td>22</td>
+<td>公司</td>
+<td>智谱、Kimi 与多类产业主体提供早期需求牵引</td>
+<td>模型公司、云、数据中心、能源、模组伙伴</td>
+<td>客户资源分层图</td>
+<td>teaser、现场访谈、客户访谈</td>
+</tr>
+<tr>
+<td>23</td>
+<td>公司</td>
+<td>团队稀缺性来自模型 Infra、CUDA、GPU 微架构和量产工程组合</td>
+<td>创始团队和研发 leader 能力</td>
+<td>团队能力拼图</td>
+<td>teaser、简历、综合材料</td>
+</tr>
+<tr>
+<td>24</td>
+<td>公司/CATL</td>
+<td>CATL 可在 AIDC 中补齐算力芯片与推理软件 Infra 环节</td>
+<td>能源/储能/智算/算力/模型客户</td>
+<td>AIDC 产业链图</td>
+<td>V4、现场访谈</td>
+</tr>
+<tr>
+<td>25</td>
+<td>财务</td>
+<td>早期财务体现芯片研发投入属性，收入兑现取决于量产和客户导入</td>
+<td>2025 收入、利润、资金、研发投入</td>
+<td>财务阶段图</td>
+<td>teaser、财务尽调</td>
+</tr>
+<tr>
+<td>26</td>
+<td>财务</td>
+<td>融资节奏与流片、工程样片、量产备货直接相关</td>
+<td>累计融资、账面现金、当前轮次</td>
+<td>融资时间轴</td>
+<td>teaser、财务尽调</td>
+</tr>
+<tr>
+<td>27</td>
+<td>估值</td>
+<td>估值空间由当前轮定价、国产芯片参照和全球 AI
+原生算力上限共同构成</td>
+<td>基准、战略参照、上限</td>
+<td>估值分层图</td>
+<td>teaser、综合材料</td>
+</tr>
+<tr>
+<td>28</td>
+<td>风险</td>
+<td>核心风险集中在流片量产、真实负载、CUDA/IP、供应链、客户商业化和融资现金流</td>
+<td>风险矩阵与关键变量</td>
+<td>风险矩阵</td>
+<td>V4、现场访谈</td>
+</tr>
+</tbody>
+</table>
+<h2 id="章节逻辑">2. 章节逻辑</h2>
+<h3 id="总论页-1-2">总论页 1-2</h3>
+<p>页 1 展示五条核心投资逻辑。页 2
+将五条逻辑压缩成需求侧、模型侧、芯片侧三条变化曲线，形成后文展开主轴。</p>
+<h3 id="行业页-3-10">行业页 3-10</h3>
+<p>行业章节围绕三个问题展开：</p>
+<ol type="1">
+<li>Agent 需求怎样改变推理负载。</li>
+<li>模型优化怎样改变芯片资源配比。</li>
+<li>芯片供给约束怎样打开第二条推理硬件路径。</li>
+</ol>
+<p>行业章节输出的结论：低成本大容量有效算力具备明确需求基础。</p>
+<h3 id="公司页-11-24">公司页 11-24</h3>
+<p>公司章节围绕六个问题展开：</p>
+<ol type="1">
+<li>上一代 AI 芯片路径为何在 LLM
+推理阶段暴露容量、带宽、互联和商业化约束。</li>
+<li>行云怎样从真实负载反推硬件。</li>
+<li>PB100/PB200 和分布式访存架构怎样承接
+POC、单卡/双卡本地满血、微节点、服务器和集群。</li>
+<li>CUDA 与推理软件 Infra 怎样降低迁移门槛并释放有效性能。</li>
+<li>硬件端、软件端与商业分层怎样共同构成产品壁垒。</li>
+<li>团队和 CATL 资源怎样支撑稀缺卡位。</li>
+</ol>
+<p>公司章节输出的结论：行云的差异化来自 AI
+原生硬件定义、分布式高性能访存架构、CUDA 兼容、推理软件 Infra
+和软硬件全栈团队组合。</p>
+<h3 id="财务估值风险页-25-28">财务、估值、风险页 25-28</h3>
+<p>财务章节呈现早期芯片项目属性、融资节奏、资金储备和估值空间。风险页收敛影响投资判断的关键变量。</p>
+<h2 id="页面风格">3. 页面风格</h2>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr>
+<th>页面元素</th>
+<th>内容要求</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>标题</td>
+<td>结论式标题，直接表达本页投资判断</td>
+</tr>
+<tr>
+<td>灰底判断框</td>
+<td>2-3 句说明事实、机制、推演和结论</td>
+</tr>
+<tr>
+<td>主图/主表</td>
+<td>承载本页主要逻辑，结构图、矩阵、路径图、对比表优先</td>
+</tr>
+<tr>
+<td>Fact 模块</td>
+<td>只放与本页结论直接相关的 2-4
+条事实，不放非风险页验证动作和未知项</td>
+</tr>
+</tbody>
+</table>
+<h2 id="可视化类型">4. 可视化类型</h2>
+<table>
+<thead>
+<tr>
+<th>逻辑类型</th>
+<th>图形形式</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>因果链</td>
+<td>横向流程图、三层因果链</td>
+</tr>
+<tr>
+<td>资源配比</td>
+<td>四象限、资源堆叠图、雷达图</td>
+</tr>
+<tr>
+<td>产品矩阵</td>
+<td>层级矩阵、从单卡到集群的阶梯图</td>
+</tr>
+<tr>
+<td>竞品路线</td>
+<td>路线矩阵、双路径图</td>
+</tr>
+<tr>
+<td>财务融资</td>
+<td>时间轴、阶段图、资金桥</td>
+</tr>
+<tr>
+<td>风险</td>
+<td>红黄绿矩阵、变量敏感性表</td>
+</tr>
+</tbody>
+</table>
+<h2 id="v3-新增-fact-汇总">5. v3 新增 Fact 汇总</h2>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th>Fact</th>
+<th>来源</th>
+<th>对应页</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>公司成立于 2023 年 8 月，定位为“大模型通用云端推理芯片”企业。</td>
+<td>teaser 截图/OCR</td>
+<td>1、2</td>
+</tr>
+<tr>
+<td>公司深度绑定智谱、Kimi，并获得智谱投资。</td>
+<td>teaser 截图/OCR</td>
+<td>22</td>
+</tr>
+<tr>
+<td>团队 140 人，研发人员超 130 人。</td>
+<td>teaser 截图/OCR</td>
+<td>23</td>
+</tr>
+<tr>
+<td>创始人季宇为清华物理本科、计算机体系结构博士，曾在华为海思图灵架构部负责昇腾处理器编译器和
+CUDA 兼容相关工作。</td>
+<td>teaser 截图/OCR</td>
+<td>23</td>
+</tr>
+<tr>
+<td>联合创始人余洪敏拥有 10
+余款芯片量产经验，曾任地平线征程产品线负责人。</td>
+<td>teaser 截图/OCR</td>
+<td>23</td>
+</tr>
+<tr>
+<td>teaser 称 2026Q3 完成全部开发工作，2027 年量产，采用三星 8nm
+制程。</td>
+<td>teaser 截图/OCR</td>
+<td>13、26</td>
+</tr>
+<tr>
+<td>2025 年收入 201 万元、净利润 -6429 万元。</td>
+<td>teaser 截图/OCR</td>
+<td>25</td>
+</tr>
+<tr>
+<td>累计融资约 7 亿元，账面现金 4.51 亿元，上一轮投后估值 13.5
+亿元。</td>
+<td>teaser 截图/OCR</td>
+<td>26、27</td>
+</tr>
+<tr>
+<td>当前推进 20 亿战略轮和 40 亿财务轮融资，CATL 可领投 1.5 亿元。</td>
+<td>teaser 截图/OCR</td>
+<td>24、26</td>
+</tr>
+</tbody>
+</table>
+<div class="line-block">上一轮 AI
+芯片玩家在训练卡降维推理卡、国产替代、PPAC 和商业化上形成共性压力。 |
+现场访谈/新增图片 | 11.1、11.2 |<br />
+LLM 推理 Token
+成本由内存容量成本与内存带宽成本共同决定，权重为固定占用，KV Cache
+为动态占用。 | 技术 Q&amp;A/新增图片 | 11.3、11.4 |<br />
+行云 xPU 架构以 Substrate
+作为互联层，将逻辑单元做多做小并以分布式方式封装，内存颗粒独立连接逻辑单元。
+| 综合材料/新增图片 | 15、20.1 |<br />
+行云 CUDA 兼容方案覆盖
+Driver、Runtime、设备管理、编译器、调试器、性能分析工具、错误检测工具和加速计算库。
+| 上会报告/新增图片 | 17、20.2、20.3 |<br />
+两代产品规划中，第一代产品偏成本优先，第二代产品偏质量优先。 |
+综合材料/新增图片 | 16、20.4 |</div>
+</body>
+</html>

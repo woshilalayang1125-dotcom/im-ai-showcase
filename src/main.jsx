@@ -4,6 +4,22 @@ import { upload } from "@vercel/blob/client";
 import "./styles.css";
 
 const labels = { pdf: "PDF", pptx: "PPTX", docx: "DOCX", xlsx: "XLSX", md: "MD", png: "PNG", jpg: "JPG" };
+const interviewQuestionRows = [
+  ["1", "软件Infra", "智驾端侧/车载 SoC 经验向云端 LLM 推理迁移时，哪些能力可以复用，哪些需要重做？", "区分感知/BEV/端到端规划与 autoregressive decode 在 batch、cache、动态 shape、SLO、多租户和开发者生态上的差异。", "判断车端优势能否迁移到云端推理。"],
+  ["2", "软件Infra定义硬件", "对标 NVIDIA GB200/GB300/NVL72，公司追随哪些设计、放弃哪些设计？", "具体对比 HBM、NVLink、Grace CPU、虚拟化、TensorRT-LLM/Dynamo；说明开放互联、host-heavy/zero-host、scale-up/scale-out 的选择。", "判断其是否具备和 NVIDIA 正面对标的结构化认知。"],
+  ["3", "软件Infra定义硬件", "从智驾 Transformer 切入云端大模型推理时，公司如何定义第一性工作负载？", "拆分 prefill、decode、KV Cache、MoE、MTP、PD 分离、长上下文、多租户并发等阶段及对应资源约束。", "判断团队是否真的从真实推理负载出发定义硬件。"],
+  ["4", "软件Infra", "云端大模型推理的 CUDA、PyTorch、自定义 kernel 迁移门槛如何解决？", "明确源码级、API 级、binary 级、PTX/SASS 语义级、Triton IR 级或框架插件级兼容策略。", "判断软件生态策略是否足以支撑生产级客户导入。"],
+  ["5", "软件Infra", "编译器如何承接动态 batch、动态 shape、分支控制流和多模型服务？", "说明前端来源、中间 IR、后端代码生成、自动调优、算子融合、memory planning、profile 反馈闭环。", "判断编译器是否能服务生产级推理。"],
+  ["6", "软件Infra定义硬件", "KV Cache 容量、带宽与调度效率是否已成为核心瓶颈？公司如何设计内存层级？", "讨论 HBM、LPDDR、DDR、CXL、SSD/NAND-as-cache 在权重、热 KV、温 KV、长上下文中的角色。", "判断是否具备以存换算、容量优先和分层显存思维。"],
+  ["7", "软件Infra", "PD 分离是核心架构还是可选调度策略？", "说明 prefill/decode 节点是否异构，KV Cache 如何跨节点传输、压缩、放置和失效。", "判断其对长上下文、高并发、低延迟服务的系统理解深度。"],
+  ["8", "软件Infra", "MoE 推理中如何处理 EP/TP/PP/DP/CP、专家负载不均衡和跨节点通信？", "说明专家放置、token routing、remote expert prefetch、负载均衡、all-to-all 通信和故障降级。", "判断是否理解稀疏 MoE 负载对软硬件的重构影响。"],
+  ["9", "软件Infra定义硬件", "低精度路线和混合精度控制如何影响下一代芯片设计？", "说明 FP8、INT4、FP4、KV Cache 量化、activation outlier、block scaling 和 accumulation precision。", "判断模型侧量化趋势是否转化为硬件数据类型和算子设计。"],
+  ["10", "软件Infra定义硬件", "公司如何把大模型推理资源天花板转化为芯片资源配比？", "说明算力、SRAM、外部内存容量、带宽、PCIe/RDMA/NIC、chip-to-chip 互联和 host CPU 依赖之间的权衡。", "判断是否具备“软件 Infra 理解定义硬件”的闭环能力。"],
+  ["11", "中长期路线", "未来 2-3 年大模型推理 Infra 如何变化，短中长期路线如何应对？", "按主流框架适配、PD/MoE/MTP/多租户、分层显存/near-memory/chiplet 等阶段说明 milestone。", "判断路线是否能随模型范式迭代。"],
+  ["12", "团队搭配", "模型 Infra、编译器、kernel、运行时、芯片架构、验证、FAE 如何组织闭环？", "说明人数、负责人背景、跨团队决策机制、客户问题如何回流到编译器和架构团队。", "判断团队是否具备软硬桥接能力。"],
+  ["13", "商业/解决方案", "面向大模型推理客户，产品边界是芯片、板卡、整机、SDK，还是推理软件栈与托管服务？", "说明 runtime、inference engine、调度器、算子库、兼容层、benchmark 工具和商业分工。", "判断软件 Infra 能否变现并降低客户导入阻力。"],
+  ["14", "商业/解决方案", "客户 POC 如何证明生产可用，而不只是 demo 可用？", "说明模型、上下文长度、并发、SLO、功耗、软件版本、客户代码迁移、竞品对比和 TCO 口径。", "判断是否有可审计的 TCO 证明和客户导入方法论。"],
+];
 const tableData = {
   zq: {
     logic: {
@@ -55,6 +71,49 @@ const tableData = {
       ]
     }
   },
+  xy: {
+    logic: {
+      title: "投资逻辑框架：一页投资逻辑总纲",
+      columns: ["主逻辑", "核心结论", "事实锚点", "报告展开位置"],
+      rows: [
+        ["行业与模型共振", "Agent、长上下文、多并发和模型稀疏化共同重构推理芯片第一性需求，低成本有效算力缺口明确。", "teaser、V4 和现场访谈均指向容量、带宽、算力、互联的综合约束。", "行业：需求侧、模型侧、推理评价体系"],
+        ["AI 原生硬件架构", "行云从真实推理负载反推算力、容量、带宽、互联和供应链配置，以 LPDDR/标准封装/成熟制程形成 TCO 和供给弹性。", "PB100/PB200、PCIe Gen5、XYlink、256/512 卡集群和成熟制程口径。", "公司：芯片架构、产品矩阵、供应链"],
+        ["CUDA 兼容与软件 Infra", "CUDA 深度兼容、编译器、算子库、工具链和推理调度共同构成硬件交付能力。", "XYCuda、PTX/SASS 语义兼容、Driver/Runtime/Compiler/Profiler 等工具链材料。", "公司：软件生态、客户导入、推理系统"],
+        ["产品矩阵与商业化", "单卡、微节点、工作站、服务器、混合部署和集群形态覆盖从 POC 到规模化推理的客户路径。", "PB100/PB200 产品资料、褐蚁 POC、智谱/Kimi 和多类产业主体需求牵引。", "公司：产品层级、客户场景、收入路径"],
+        ["团队稀缺与 CATL 卡位", "团队覆盖模型 Infra、CUDA 生态、GPU 微架构和量产工程；CATL 在 AIDC 能源、储能、智算中心和产业客户侧形成战略连接。", "团队 140 人、研发 130+，核心人员覆盖清华体系结构、昇腾编译器、芯片量产工程经验。", "公司：团队、组织能力、CATL 战略价值"]
+      ]
+    },
+    structure: {
+      title: "Slides 框架结构：建议页序总表",
+      columns: ["页码", "章节", "结论式标题", "核心内容", "主图形式"],
+      rows: [
+        ["1", "总论", "行云卡位 AI 原生推理算力，价值来自低成本有效算力缺口", "五条主逻辑和一条因果链。", "五逻辑环形图"],
+        ["2", "总论", "需求、模型、芯片三侧同向变化，推理硬件进入资源重配阶段", "应用负载、模型优化、供给约束共同驱动。", "三层因果链图"],
+        ["3", "行业", "Agent 使推理从短会话进入常驻、多并发、长上下文负载", "Chat 与 Agent 的资源占用差异。", "Chat/Agent 对比图"],
+        ["4", "行业", "KV Cache 常驻把容量变成推理基础设施的核心约束", "权重、KV、上下文、并发的容量关系。", "容量增长示意图"],
+        ["8", "行业", "推理芯片评价体系从峰值算力转向系统有效吞吐", "TTF、TPS、并发、上下文、SLO、单位 token 成本。", "指标仪表盘"],
+        ["9", "行业", "HBM/CoWoS/先进制程路线服务高端需求，成本敏感推理需要第二供给路径", "高端闭环路线与开放微节点路线。", "双路径对比图"],
+        ["15", "公司", "行云从真实推理负载反推硬件资源配比", "prefill/decode/KV/MoE/MTP 到硬件资源。", "负载到资源映射图"],
+        ["18", "公司", "PB100/PB200 以大显存、标准 PCIe 和 CUDA 兼容形成产品入口", "PB100/PB200 单卡规格。", "产品规格表"],
+        ["21", "公司", "CUDA 深度兼容降低客户迁移门槛", "XYCuda、CUDA C/PTX、库、框架、工具。", "软件栈分层图"],
+        ["23", "公司", "推理软件 Infra 组织 PD、KV、MoE、MTP 和多任务驻留", "调度闭环与 SLO。", "推理调度图"],
+        ["33", "财务", "早期财务体现芯片研发投入属性，收入兑现取决于量产和客户导入", "收入、利润、资金、研发投入。", "财务阶段图"],
+        ["36", "风险", "核心风险集中在流片量产、真实负载、CUDA/IP、供应链、客户商业化和融资现金流", "风险矩阵与关键变量。", "风险矩阵"]
+      ]
+    },
+    evidence: {
+      title: "逐页内容与证据表：所选行业页与公司页",
+      columns: ["页面", "可见内容模块", "证据表口径"],
+      rows: [
+        ["行业页 3：Agent 推理负载变化", "Chat 负载 vs Agent 负载，比较会话结构、资源占用和采购指标。", "teaser 提出更长上下文和更多并发；综合材料描述多 Agent 并发和长上下文负载。"],
+        ["行业页 4：KV Cache 容量约束", "权重、KV Cache、调度三个模块共同解释容量敏感性。", "技术 Q&A 与 V4 均将 KV Cache 和容量扩张作为推理算力缺口来源。"],
+        ["行业页 8：有效吞吐评价体系", "TTF、TPS、并发、上下文、稳定性和单位 token 成本。", "V4 和现场访谈对客户采购指标、容量/带宽/互联综合约束的表述。"],
+        ["公司页 15：真实负载反推硬件", "prefill、decode、KV Cache、MoE、MTP 资源画像映射到硬件配置。", "现场访谈、上会报告和 V4 对业务负载拆解与硬件定义方法的说明。"],
+        ["公司页 18：PB100/PB200 产品入口", "大显存、标准 PCIe、XYlink、CUDA 兼容和单卡/集群产品路径。", "GPU 产品介绍列示 PB100/PB200 显存、互联和集群规格。"],
+        ["公司页 21：CUDA 兼容", "XYCuda、CUDA C/PTX、库、框架和工具链降低迁移门槛。", "产品资料、竞品对比和上会报告列示 CUDA 兼容与 SDK 工具链。"]
+      ]
+    }
+  },
   yhy: {
     logic: {
       title: "投资逻辑框架：一页投资逻辑总纲",
@@ -101,6 +160,7 @@ const tableData = {
 };
 const relationData = {
   zq: [["行业：CAD 是工业软件入口", "公司：子虔业务定位与客户场景", "先证明入口足够关键，再证明子虔站在入口而不是外围工具。"], ["行业：云化 + AI 是弯道超车路径", "公司：产品/数据/算法结构", "行业页提出新路径，公司页证明自身底层结构与该路径匹配。"], ["行业：云原生架构通向 VibeCAD", "公司：产品成熟度路线图", "行业页定义终局，公司页证明从现有产品到 Copilot 的演进路线。"]],
+  xy: [["行业：Agent 与长上下文重构推理负载", "公司：真实负载反推硬件资源配比", "先证明推理负载不再只看峰值算力，再证明行云的硬件定义从 prefill、decode、KV、MoE 等真实负载出发。"], ["行业：KV Cache 常驻带来容量约束", "公司：PB100/PB200 大显存产品入口", "行业页说明容量成为基础设施瓶颈，公司页回应为什么大显存、标准 PCIe 和微节点路径能承接该瓶颈。"], ["行业：有效吞吐取代单点参数", "公司：CUDA 兼容与推理软件 Infra", "行业页提出客户关注 SLO、并发、单位 token 成本，公司页说明 CUDA 迁移和调度软件如何把硬件规格转化为可用性能。"]],
   yhy: [["行业：AI 存储资源向端侧迁移", "公司：产品定位与公司画像", "先证明端侧新增需求，再证明扬贺扬产品正好卡在低功耗、可靠和成本位置。"], ["行业：不同下游需求刚性", "公司：SLC 量产与工程能力", "行业页讲清楚为什么客户必须要稳定供给，公司页证明公司有量产和交付基础。"], ["行业：MLC/eMMC 升级存在门槛", "公司：跨区域交付与客户支持", "行业页提出认证和客户导入门槛，公司页回应为什么扬贺扬能抓住窗口期。"]]
 };
 
@@ -126,8 +186,6 @@ function Home({ data }) {
   const [step, setStep] = useState(null);
   const active = step || data.sop[0];
   const hero = data.visuals.find((v) => v.id === "sop-ui");
-  const zq = data.visuals.find((v) => v.id === "zq-slide-01");
-  const yhy = data.visuals.find((v) => v.id === "yhy-slide-01");
   return (
     <main className="page">
       <section className="hero">
@@ -148,13 +206,26 @@ function Home({ data }) {
         </figure>
       </section>
 
-      <section className="visual-strip">
-        {[zq, yhy].filter(Boolean).map((item) => (
-          <article className="visual-card large" key={item.id}>
-            <img src={imageSrc(item)} alt={item.title} />
-            <div><b>{item.title}</b><p>{item.description}</p></div>
-          </article>
-        ))}
+      <section className="thesis panel">
+        <p className="eyebrow">Exploration Logic</p>
+        <h2>一级市场投资工作与 AI 协作的阶段化探索</h2>
+        <p>这套展示站并不是把固定模板强加到所有项目，而是把具体工作阶段中的高频诉求沉淀为可复用能力：先把待验证问题和管访预期结构化，再补充行研、市场空间和竞争格局，随后由投资人收敛主逻辑，并把每一阶段的输入、判断、证据和输出串成可复盘 SOP。Skill 的价值在于匹配个人工作流和项目阶段，而不是替代投资判断；多个阶段的定制化 Skill 连接起来，形成一条能持续迭代的投资材料生产链路。</p>
+        <div className="skill-pillars">
+          <div><b>AI/AIDC Investment Screening</b><span>把初始材料转成问题清单、预期回复和追问，提前定义 DD 方向。</span></div>
+          <div><b>Market Competitive</b><span>把市场空间和竞争判断落到可复算测算与 Benchmark 底稿。</span></div>
+          <div><b>Ic Investment Memo Sop</b><span>把项目判断拆成投资逻辑框架、页序结构和逐页证据表。</span></div>
+          <div><b>CATL Codex PPT</b><span>把结构化 Markdown 转成可检查、可迭代的高密度 Slide 图片。</span></div>
+          <div><b>Image2PPT</b><span>把排序后的图片组装为可传阅的贴图版 PPTX。</span></div>
+        </div>
+        <div className="custom-skill-flow" aria-label="定制化 Skill 形成逻辑">
+          <div><b>阶段性工作点</b><span>当前项目在这个阶段需要解决什么问题</span></div>
+          <i>→</i>
+          <div><b>具体工作诉求</b><span>要问什么、算什么、证明什么、输出什么</span></div>
+          <i>→</i>
+          <div><b>沉淀为 Skill</b><span>把可复用的规则、输入、约束和质量门槛固化</span></div>
+          <i>→</i>
+          <div><b>串成 SOP</b><span>多个阶段的 Skill 连接成可复盘生产链路</span></div>
+        </div>
       </section>
 
       <section className="flow">
@@ -211,9 +282,24 @@ function Skills({ skills, visuals }) {
             <Info title="内部约束" items={skill.constraints} />
             <Info title="如何创建和调整" items={skill.creationAndTuning} />
           </div>
+          {skill.id === "ai-aidc-investment-screening" && <InterviewQuestionTable />}
         </section>
       )}
     </main>
+  );
+}
+
+function InterviewQuestionTable() {
+  return (
+    <div className="data-table skill-example">
+      <h3>访谈问题清单样例：我方自己使用的问题清单</h3>
+      <div className="table-scroll">
+        <table>
+          <thead><tr>{["优先级", "模块", "核心问题", "具体追问", "判断意义"].map((c) => <th key={c}>{c}</th>)}</tr></thead>
+          <tbody>{interviewQuestionRows.map((row) => <tr key={row[0]}>{row.map((cell, i) => <td key={i}>{cell}</td>)}</tr>)}</tbody>
+        </table>
+      </div>
+    </div>
   );
 }
 
@@ -295,7 +381,14 @@ function SectionedVisualGallery({ title, items }) {
   if (!items?.length) return null;
   const sections = [["核心逻辑页", "core"], ["行业章节", "industry"], ["公司章节", "company"], ["财务与风险", "finance-risk"]];
   return <section><h2>{title}</h2>{sections.map(([label, key]) => {
-    const group = items.filter((i) => i.section === key);
+    const seen = new Set();
+    const group = items.filter((i) => {
+      if (i.section !== key) return false;
+      const dedupeKey = i.url || i.dataUrl || i.id;
+      if (seen.has(dedupeKey)) return false;
+      seen.add(dedupeKey);
+      return true;
+    });
     if (!group.length) return null;
     return <div key={key} className="visual-section"><h3>{label}</h3><div className="visual-grid">{group.map((item) => <article className="visual-card" key={item.id}><img src={imageSrc(item)} alt={item.title} /><b>{item.title}</b><p>{item.description}</p></article>)}</div></div>;
   })}</section>;
@@ -309,9 +402,10 @@ function ArtifactGallery({ artifacts, visuals }) {
 function ArtifactCard({ artifact, visuals }) {
   const visual = artifact.visualId ? visualById(visuals, artifact.visualId) : null;
   const href = artifact.url || (visual ? imageSrc(visual) : "");
+  const thumb = visual ? imageSrc(visual) : artifact.thumbnailUrl;
   const pending = !href || href === "#blob-pending";
   const content = <>
-    {visual ? <img className="thumb" src={imageSrc(visual)} alt={artifact.title} /> : <div className="file">{labels[artifact.displayFileType || artifact.fileType] || artifact.fileType}</div>}
+    {thumb ? <img className="thumb" src={thumb} alt={artifact.title} /> : <div className="file">{labels[artifact.displayFileType || artifact.fileType] || artifact.fileType}</div>}
     <b>{artifact.title}</b>
     <small>{artifact.description}</small>
     <Badge blue>{pending ? "暂未公开" : artifact.version || "可预览"}</Badge>

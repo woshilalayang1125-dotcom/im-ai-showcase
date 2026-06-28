@@ -1,0 +1,910 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="" xml:lang="">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>xy-01-investment-logic</title>
+  <style>
+    /* Default styles provided by pandoc.
+    ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+    */
+    code{white-space: pre-wrap;}
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: min(4vw, 1.5em);}
+    div.column{flex: auto; overflow-x: auto;}
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+    .display.math{display: block; text-align: center; margin: 0.5rem auto;}
+  </style>
+  <link rel="stylesheet" href="D:\OpenAI\Codex\IM AI\replit_ready_app_next\public\artifacts\md-print.css" />
+</head>
+<body>
+<h1 id="行云项目投资逻辑框架-v3-自然高密度版">行云项目投资逻辑框架 v3
+自然高密度版</h1>
+<h2 id="v3-编制口径">0. v3 编制口径</h2>
+<p>本文件用于后续立项报告生图。主线来自《行云核心投资逻辑阐述_V4_20260608》，补充材料来自行云综合材料、teaser
+截图/OCR、公司介绍、产品资料、技术
+Q&amp;A、竞品对比、上会报告、现场访谈、客户访谈、财务尽调和管理层访谈。</p>
+<p>表达口径：事实、机制、推演、结论。除最终核心风险页外，页面不呈现过程性不确定表述；公司访谈、teaser、产品资料和综合材料中已给出的口径，按来源标注后作为当前版本的事实输入使用。可见页只保留对投资判断有增量的信息：客观事实、基于事实的推演链条、核心观点和阶段性结论。</p>
+<h2 id="核心判断">1. 核心判断</h2>
+<p>行云的立项价值来自 AI
+推理算力供给侧的新缺口。Agent、多并发、长上下文、企业私有化部署推动 KV
+Cache 常驻、显存容量扩张和 SLO 稳定性要求提升；模型侧 MoE、KV Cache
+压缩、MTP、PD
+分离持续改变算力、带宽、容量、互联、调度的资源配比；芯片侧先进制程、HBM
+和先进封装形成供给和成本约束。</p>
+<p>行云以大模型原生 GPGPU、LPDDR/未来 NAND
+分层显存、成熟制程、标准封装、开放 Scale-out、CUDA 深度兼容和推理软件
+Infra
+形成组合方案，目标是在容量敏感、成本敏感、长上下文、多并发和企业私有云场景中提供系统级有效算力。工程样片、真实负载性能、CUDA
+迁移、客户 POC
+和小批量交付共同决定公司从产品定义进入规模收入阶段的节奏；在上述里程碑推进过程中，公司具备在国产计算芯片和软件
+Infra 交叉位置形成稀缺卡位的潜力。</p>
+<h2 id="逻辑总链条">2. 逻辑总链条</h2>
+<p>应用需求：Agent Native 应用把推理负载从短会话扩展到长期在线、多 Agent
+并发、长上下文记忆、工具调用和企业本地部署。</p>
+<p>模型结构：MoE、KV 压缩、MTP、PD
+分离、低比特量化把推理资源需求从单点峰值算力转向容量、带宽、互联和调度的系统组合。</p>
+<p>供给约束：HBM、CoWoS、先进制程、NVLink
+闭环系统服务头部训练和高预算推理，供给弹性、硬件
+Capex、数据中心改造、客户迁移门槛限制了成本敏感推理需求释放。</p>
+<p>公司方案：行云用 LPDDR
+大容量、成熟制程、标准封装、PCIe/XYlink/标准以太网、CUDA
+兼容和推理软件栈重构推理硬件的成本结构和交付路径。</p>
+<p>投资含义：需求窗口、模型方向、供应链约束、产品定义、团队能力、CATL
+AIDC 卡位形成同向共振。</p>
+<h2 id="五条核心投资逻辑">3. 五条核心投资逻辑</h2>
+<table>
+<colgroup>
+<col style="width: 7%" />
+<col style="width: 28%" />
+<col style="width: 56%" />
+<col style="width: 7%" />
+</colgroup>
+<thead>
+<tr>
+<th>主逻辑</th>
+<th>核心结论</th>
+<th>事实锚点</th>
+<th>报告展开位置</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1. 行业与模型共振</td>
+<td>Agent、长上下文、多并发和模型稀疏化共同重构推理芯片第一性需求，低成本有效算力缺口明确。</td>
+<td>teaser 提出 Agent 需求趋势为更长上下文和更多并发；V4 将 Agent、KV
+Cache、MoE、MTP、PD
+分离作为核心变化；现场访谈将推理约束归纳为容量、带宽、算力、互联的综合约束。</td>
+<td>行业：需求侧、模型侧、推理评价体系</td>
+</tr>
+<tr>
+<td>2. AI 原生硬件架构</td>
+<td>行云从真实推理负载反推算力、容量、带宽、互联、供应链配置，以
+LPDDR/标准封装/成熟制程形成 TCO 和供给弹性。</td>
+<td>产品资料列示 PB100/PB200、PCIe Gen5、XYlink、256/512 卡集群；teaser
+称采用高速接口互联多颗 LPDDR、无需先进封装和 HBM；现场访谈给出 H200 与
+PB100 微节点对比口径。</td>
+<td>公司：芯片架构、产品矩阵、供应链</td>
+</tr>
+<tr>
+<td>3. CUDA 兼容与软件 Infra</td>
+<td>CUDA
+深度兼容、编译器、算子库、工具链、推理调度共同构成硬件交付能力，降低客户迁移成本并提升硬件利用率。</td>
+<td>产品资料列示 XYCuda、CUDA_HOME、PyTorch/TensorFlow、PTX/SASS
+语义兼容；上会报告列示
+Driver、Runtime、Compiler、Debugger、Profiler、Sanitizer；现场访谈覆盖
+PD 分离、KV 分层、MoE、MTP、多任务驻留。</td>
+<td>公司：软件生态、客户导入、推理系统</td>
+</tr>
+<tr>
+<td>4. 产品矩阵与商业化</td>
+<td>单卡、微节点、工作站、服务器、混合部署、集群形态覆盖从 POC
+到规模化推理的客户路径。</td>
+<td>PB100/PB200 产品资料覆盖单卡、4/8 卡服务器、NV 混合部署、256/512
+卡集群；褐蚁 POC 可运行 DeepSeek/Kimi/Qwen 等模型；财务尽调包含
+2027-2028 销量和收入假设。</td>
+<td>公司：产品层级、客户场景、收入路径</td>
+</tr>
+<tr>
+<td>5. 团队稀缺与 CATL 卡位</td>
+<td>团队同时覆盖模型 Infra、CUDA 生态、GPU
+微架构、封装验证和量产工程；CATL 在 AIDC
+能源、储能、智算中心和产业客户侧形成战略连接。</td>
+<td>teaser 称团队 140 人、研发
+130+，创始人与联合创始人覆盖清华体系结构、华为昇腾编译器、海思/展锐/地平线量产经验；V4
+明确 CATL AIDC 补链价值。</td>
+<td>公司：团队、组织能力、CATL 战略价值</td>
+</tr>
+</tbody>
+</table>
+<h2 id="投资逻辑一行业与模型共振">4. 投资逻辑一：行业与模型共振</h2>
+<h3 id="agent-使推理负载进入容量敏感阶段">4.1 Agent
+使推理负载进入容量敏感阶段</h3>
+<p>Agent
+场景包含多任务并发、长期记忆、工具调用、复杂任务拆解和企业本地部署。一个用户可同时启动多个
+Agent，每个 Agent 维护独立上下文和 KV
+Cache，推理系统的瓶颈从单轮问答成本扩展到常驻容量、稳定延迟、持续供给和单位
+token 成本。</p>
+<p>Fact：</p>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th>事实</th>
+<th>来源</th>
+<th>用法</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>teaser 将行业需求趋势归纳为更长上下文和更多并发数，并指出优化 KV
+Cache 是芯片和大模型企业共同目标。</td>
+<td>teaser 截图/OCR</td>
+<td>行业需求页</td>
+</tr>
+<tr>
+<td>V4 将
+Agent、多并发、长上下文和企业私有化部署作为推理算力缺口的需求侧来源。</td>
+<td>V4</td>
+<td>总论页、行业页</td>
+</tr>
+<tr>
+<td>综合材料将 Agent
+描述为长期在线、多任务并发、长上下文记忆的工作负载形态。</td>
+<td>行云综合材料_26.1</td>
+<td>负载结构图</td>
+</tr>
+</tbody>
+</table>
+<h3 id="模型优化强化系统级有效算力">4.2 模型优化强化系统级有效算力</h3>
+<p>MoE 增加总参数和权重容量需求，降低单 token 激活带宽；KV Cache
+压缩降低上下文扩张带来的显存压力；MTP 提升 decode 产出；PD 分离把
+prefill 和 decode
+拆成不同资源画像。模型企业的优化方向共同指向容量扩容、带宽稀疏化和调度复杂度提升。</p>
+<p>Fact：</p>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th>模型侧动作</th>
+<th>资源影响</th>
+<th>来源</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>DeepSeek V4 方向压缩 KV Cache 容量、采用分层混合压缩策略。</td>
+<td>长上下文负载成本下降，常驻能力提升。</td>
+<td>teaser、V4</td>
+</tr>
+<tr>
+<td>智谱围绕稀疏化方案降低 KV Cache 成本。</td>
+<td>显存和带宽资源占用下降。</td>
+<td>teaser、V4</td>
+</tr>
+<tr>
+<td>Kimi 探索线性/弹性混合压缩方案。</td>
+<td>与 DeepSeek V4 优化方向一致。</td>
+<td>teaser、V4</td>
+</tr>
+<tr>
+<td>MiniMax 下一版本大概率选择 V4 方向优化。</td>
+<td>模型厂商向容量/带宽优化方向收敛。</td>
+<td>teaser、V4</td>
+</tr>
+<tr>
+<td>千问采用混合压缩方案降低 KV Cache 资源占用。</td>
+<td>带宽稀疏化趋势增强。</td>
+<td>teaser、V4</td>
+</tr>
+</tbody>
+</table>
+<h3 id="推理芯片评价体系从峰值算力转向有效吞吐">4.3
+推理芯片评价体系从峰值算力转向有效吞吐</h3>
+<p>客户实际采购关注点包括首 token
+延迟、TPS、并发数、上下文长度、稳定性、单位 token
+成本和供给连续性。H200、B200 等高端卡仍具有强峰值能力，推理经济性在大
+batch、长上下文、多并发场景中受容量、调度和系统利用率共同决定。</p>
+<p>Fact：</p>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th>事实</th>
+<th>来源</th>
+<th>用法</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>现场访谈将大模型推理约束总结为容量、带宽、算力、互联综合约束。</td>
+<td>现场访谈 V2</td>
+<td>指标体系页</td>
+</tr>
+<tr>
+<td>现场访谈提出 TTF 和 TPS 是推理系统主要衡量指标。</td>
+<td>现场访谈 V2</td>
+<td>指标体系页</td>
+</tr>
+<tr>
+<td>V4 指出客户采购关注确定预算下的有效 tokens
+产出、稳定延迟和持续供给。</td>
+<td>V4</td>
+<td>需求侧推演</td>
+</tr>
+</tbody>
+</table>
+<h2 id="投资逻辑二ai-原生硬件架构">5. 投资逻辑二：AI 原生硬件架构</h2>
+<h3 id="从真实负载反推硬件资源配比">5.1 从真实负载反推硬件资源配比</h3>
+<p>行云的架构方法以 prefill、decode、KV Cache 读写、MoE
+专家调度、MTP、多任务驻留为起点，拆解毫秒级耗时和资源占用，再反推算力、容量、带宽、互联和软件栈配置。该方法把芯片定义从单点参数竞争转向系统工程。</p>
+<p>Fact：</p>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr>
+<th>事实</th>
+<th>来源</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>现场访谈称公司先拆解业务负载资源天花板，再定义硬件资源比例。</td>
+<td>现场访谈 V2</td>
+</tr>
+<tr>
+<td>上会报告明确 prefill 偏算力密集、decode 偏访存密集。</td>
+<td>行云集成电路-上会报告</td>
+</tr>
+<tr>
+<td>V4 将“从真实推理负载反推硬件资源配比”作为 AI
+原生硬件架构第一子逻辑。</td>
+<td>V4</td>
+</tr>
+</tbody>
+</table>
+<h3 id="lpddr未来-nand-分层显存形成容量成本优势">5.2 LPDDR/未来 NAND
+分层显存形成容量成本优势</h3>
+<p>推理负载中的模型权重、KV
+Cache、长上下文和多用户并发对显存容量高度敏感。行云第一代方案以 LPDDR5x
+承接大容量显存，后续 NAND-as-VRAM 方案承接温冷数据和长上下文缓存，形成
+HBM、LPDDR、NAND 的分层容量池。</p>
+<p>Fact：</p>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr>
+<th>事实</th>
+<th>来源</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>产品资料列示 PB100 显存容量 112GB/672GB，PB200 显存容量 288GB/864GB
+口径。</td>
+<td>03 行云GPU产品介绍_外发</td>
+</tr>
+<tr>
+<td>teaser 称行云通过高速接口互联多颗 LPDDR，实现无需先进封装、无需 HBM
+的方案。</td>
+<td>teaser 截图/OCR</td>
+</tr>
+<tr>
+<td>综合材料提出显存介质从 HBM 到 LPDDR 再到 NAND 的降本路径。</td>
+<td>行云综合材料_26.1</td>
+</tr>
+<tr>
+<td>现场访谈称未来关注 NAND-as-VRAM、KV Cache 分层和冷热数据调度。</td>
+<td>现场访谈 V2</td>
+</tr>
+</tbody>
+</table>
+<h3 id="成熟制程与标准封装带来供给弹性">5.3
+成熟制程与标准封装带来供给弹性</h3>
+<p>行云路线使用成熟制程、标准 2D/FCBGA 封装、LPDDR
+颗粒、PCIe/以太网和标准服务器生态，减少对先进制程、HBM
+和先进封装产能的依赖。公司访谈口径为对外 12nm、实际三星 8nm；teaser
+口径为 2027 年量产采用三星 8nm，当前晶体管数量贴合 300
+亿合规上限设计。</p>
+<p>Fact：</p>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr>
+<th>事实</th>
+<th>来源</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>技术 Q&amp;A 提出 12nm 工艺、LPDDR 内存颗粒、FCBGA
+封装等国产供应链可支撑产品方向。</td>
+<td>04 行云相关产品技术 Q&amp;A</td>
+</tr>
+<tr>
+<td>现场访谈提到对外 12nm、实际三星 8nm 成熟工艺口径。</td>
+<td>现场访谈 V2</td>
+</tr>
+<tr>
+<td>teaser 称 2027 年量产采用三星 8nm 制程，当前晶体管数量贴合 300
+亿合规上限设计。</td>
+<td>teaser 截图/OCR</td>
+</tr>
+<tr>
+<td>teaser 称预计 2026Q3 完成全部开发工作。</td>
+<td>teaser 截图/OCR</td>
+</tr>
+</tbody>
+</table>
+<h3 id="scale-out-与开放互联形成集群路线">5.4 Scale-out
+与开放互联形成集群路线</h3>
+<p>行云通过 PCIe Gen5、XYlink、400G 网卡、标准交换机和多 NIC
+扩展构建集群。开放互联路径适配企业私有云、AIDC、混合部署和多阶段扩容。</p>
+<p>Fact：</p>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr>
+<th>事实</th>
+<th>来源</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>GPU 产品介绍列示 PB100 256/512 卡集群、400G 网卡、标准交换机。</td>
+<td>03 行云GPU产品介绍_外发</td>
+</tr>
+<tr>
+<td>行云简介列示 XYlink 网状互联、资源池化、标准 PCIe
+交换机和线缆。</td>
+<td>9 行云简介_2601_v1.35</td>
+</tr>
+<tr>
+<td>V4 将标准互联与 Scale-out 作为低成本集群路线。</td>
+<td>V4</td>
+</tr>
+</tbody>
+</table>
+<h2 id="投资逻辑三cuda-兼容与软件-infra">6. 投资逻辑三：CUDA 兼容与软件
+Infra</h2>
+<h3 id="cuda-兼容降低迁移门槛">6.1 CUDA 兼容降低迁移门槛</h3>
+<p>存量模型、算子、框架、脚本和工程工具大量沉淀在 CUDA 生态中。行云围绕
+CUDA C、PTX、API/Binary、主流库、调试和性能分析工具构建
+XYCuda，目标是让客户用较低迁移成本进入 POC。</p>
+<p>Fact：</p>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr>
+<th>事实</th>
+<th>来源</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>产品资料列示 XYCuda、cuDNN 兼容库、API/Binary 一致、Toolchain
+覆盖、PTX/SASS 语义兼容、PyTorch/TensorFlow 运行。</td>
+<td>03 行云GPU产品介绍_外发</td>
+</tr>
+<tr>
+<td>竞品对比材料称源代码级 CUDA 兼容和 PyTorch/TF 跑通是 PB100
+相对国产卡的核心优势。</td>
+<td>02 行云芯片与竞争对手的对比</td>
+</tr>
+<tr>
+<td>上会报告列示
+Driver、Runtime、Compiler、Debugger、Profiler、Sanitizer 等 CUDA SDK
+工具。</td>
+<td>行云集成电路-上会报告</td>
+</tr>
+<tr>
+<td>teaser 称创始人季宇在华为期间主导编译器开发，对编译器和 CUDA
+生态理解深。</td>
+<td>teaser 截图/OCR</td>
+</tr>
+</tbody>
+</table>
+<h3 id="算子与工具链能力释放硬件有效性能">6.2
+算子与工具链能力释放硬件有效性能</h3>
+<p>推理性能瓶颈大量存在于
+Kernel、编译器优化、调试、profiling、运行时调度和模型特定算子。行云长期围绕
+NVIDIA 算子适配、CUDA
+编译模型和性能工具链进行建设，形成硬件规格到客户吞吐之间的转换能力。</p>
+<p>Fact：</p>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr>
+<th>事实</th>
+<th>来源</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>软件编译器研发 leader 简历显示其负责 CUDA kernel 性能优化、GPU
+微架构研究和 bare-metal SASS ISA toolchain。</td>
+<td>CV-软件-编译器及工具链</td>
+</tr>
+<tr>
+<td>现场访谈提到公司内部建设仿真、调试、profile、性能建模和测试工具链。</td>
+<td>现场访谈 V2</td>
+</tr>
+<tr>
+<td>竞品对比材料提出客户关注常用模型、常用算子、端到端性能和工具链成熟度。</td>
+<td>02 行云芯片与竞争对手的对比</td>
+</tr>
+</tbody>
+</table>
+<h3 id="推理软件-infra-构成系统级交付能力">6.3 推理软件 Infra
+构成系统级交付能力</h3>
+<p>行云软件 Infra 覆盖 PD 分离、KV Cache 分层、MoE
+调度、MTP、多任务驻留、冷热实例切换、编译器和 profile
+工具链。该能力把容量、带宽、算力、互联组织成稳定 SLO 和系统吞吐。</p>
+<p>Fact：</p>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr>
+<th>事实</th>
+<th>来源</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>现场访谈将软件 Infra 定义为硬件交付配套能力，覆盖
+PD、KV、MoE、MTP、多任务驻留和冷热实例切换。</td>
+<td>现场访谈 V2</td>
+</tr>
+<tr>
+<td>V4 将推理软件 Infra 作为 CUDA 兼容之外的核心子逻辑。</td>
+<td>V4</td>
+</tr>
+<tr>
+<td>上会报告强调行云在 CUDA 层提供适配底层硬件与上层算法的 SDK
+全套工具链。</td>
+<td>行云集成电路-上会报告</td>
+</tr>
+</tbody>
+</table>
+<h2 id="投资逻辑四产品矩阵与商业化">7. 投资逻辑四：产品矩阵与商业化</h2>
+<h3 id="pb100pb200-以大显存标准-pcie-和-cuda-兼容形成产品入口">7.1
+PB100/PB200 以大显存、标准 PCIe 和 CUDA 兼容形成产品入口</h3>
+<p>PB100/PB200 以大显存、PCIe/XYlink、CUDA 兼容和标准卡形态构成 POC
+与部署入口，覆盖开发者、企业私有云、中小规模推理服务和模型公司成本优化场景。单卡规格承接长上下文、KV
+Cache 常驻和多并发推理需求。</p>
+<p>Fact：</p>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr>
+<th>事实</th>
+<th>来源</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>PB100 产品资料列示显存 112GB/672GB、XYlink 512GB/s、PCIe 5.0
+P2P。</td>
+<td>03 行云GPU产品介绍_外发</td>
+</tr>
+<tr>
+<td>PB200 产品资料列示显存 288GB/864GB、XYlink 512GB/s。</td>
+<td>03 行云GPU产品介绍_外发</td>
+</tr>
+<tr>
+<td>teaser 称产品包括 PB100、PB200
+推理芯片及多卡服务器集群解决方案。</td>
+<td>teaser 截图/OCR</td>
+</tr>
+</tbody>
+</table>
+<h3 id="硬件端壁垒来自分布式高性能访存芯片架构">7.2
+硬件端壁垒来自分布式高性能访存芯片架构</h3>
+<p>传统芯片架构的 Chip-Wafer-Substrate
+三层同构封装在面积、容量与带宽扩展上受限。行云 xPU 架构以 Substrate
+作为互联层，将逻辑单元做多做小并以分布式方式封装；每颗内存颗粒独立连接逻辑单元，通过数量扩展内存容量、通过独立通道提升内存带宽，并以统一互联降低层级复杂度。</p>
+<p>Fact：</p>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr>
+<th>事实</th>
+<th>来源</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>产品资料列示 PB100 4卡、8卡服务器，以及与 NVIDIA PCIe 卡/UBB
+板混搭形态。</td>
+<td>03 行云GPU产品介绍_外发</td>
+</tr>
+<tr>
+<td>产品资料列示 PB100 256卡/512卡集群配置。</td>
+<td>03 行云GPU产品介绍_外发</td>
+</tr>
+<tr>
+<td>现场访谈称公司商业定位为算力基础设施供应商，硬件销售为主，交付形态包括卡、板卡、整机、裸
+die 或 GPGPU 颗粒。</td>
+<td>现场访谈 V2</td>
+</tr>
+</tbody>
+</table>
+<h3 id="褐蚁-poc-验证本地高质量模型路径">7.3 褐蚁 POC
+验证本地高质量模型路径</h3>
+<p>褐蚁工作站使用现有 CPU+GPU/DDR 方案验证本地运行超大模型的体验，展示
+DDR/组装机路径在高质量模型推理上的工程可行性。该验证为自研芯片产品提供需求和工程反馈。</p>
+<p>Fact：</p>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr>
+<th>事实</th>
+<th>来源</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>尽调版本公司介绍称褐蚁 POC 可在约 10 万元价位运行 DeepSeek R1/V3
+671B FP8、Kimi K2 约 1000B FP8、Qwen 235B、Qwen-Coder 480B
+等模型，对话速度 20TPS 以上，20K 上下文 prefill 18 秒以内。</td>
+<td>尽调版本公司介绍</td>
+</tr>
+<tr>
+<td>HEYI 产品材料将褐蚁定位为本地大模型工作站。</td>
+<td>褐蚁AI工作站产品手册</td>
+</tr>
+</tbody>
+</table>
+<h3 id="客户与合作资源形成早期牵引">7.4 客户与合作资源形成早期牵引</h3>
+<p>行云深度绑定智谱、Kimi，并获得智谱投资。现场访谈和材料中出现模型公司、云服务商、数据中心运营商、能源集团、产业资本、模组/服务器伙伴等客户和合作资源。客户线索覆盖产品定义、POC、合作交付和产业资源。</p>
+<p>Fact：</p>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr>
+<th>事实</th>
+<th>来源</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>teaser 称公司深度绑定智谱、Kimi，并获得智谱投资。</td>
+<td>teaser 截图/OCR</td>
+</tr>
+<tr>
+<td>现场访谈出现智谱、Kimi、B站、米哈游、CATL、倚维等主体。</td>
+<td>现场访谈 V2</td>
+</tr>
+<tr>
+<td>客户访谈材料包含 KIMI、深言、百川、字节 infra、爱诗等访谈。</td>
+<td>客户访谈纪要</td>
+</tr>
+</tbody>
+</table>
+<h2 id="投资逻辑五团队稀缺与-catl-卡位">8. 投资逻辑五：团队稀缺与 CATL
+卡位</h2>
+<h3 id="团队跨越模型软件芯片和工程交付">8.1
+团队跨越模型、软件、芯片和工程交付</h3>
+<p>行云团队稀缺性来自跨域组合：模型 Infra 理解、CUDA 编译器和算子、GPU
+微架构、显存与互联、封装与后端、验证与量产工程。该组合与 AI
+原生推理硬件的系统工程属性匹配。</p>
+<p>Fact：</p>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr>
+<th>事实</th>
+<th>来源</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>teaser 称团队 140 人，研发人员超 130 人。</td>
+<td>teaser 截图/OCR</td>
+</tr>
+<tr>
+<td>现场访谈称研发组织约 170 人，设有十余个软硬件部门。</td>
+<td>现场访谈 V2</td>
+</tr>
+<tr>
+<td>创始人季宇为清华物理本科、计算机体系结构博士，20-23
+年在华为天才少年身份加入海思图灵架构部，负责昇腾处理器编译器和 CUDA
+兼容相关工作。</td>
+<td>teaser 截图/OCR</td>
+</tr>
+<tr>
+<td>联合创始人余洪敏具备手机 AP
+芯片和自动驾驶芯片量产经验，曾任地平线征程产品线负责人。</td>
+<td>teaser 截图/OCR</td>
+</tr>
+<tr>
+<td>首席科学家张悠慧来自清华体系结构方向。</td>
+<td>综合材料、teaser</td>
+</tr>
+</tbody>
+</table>
+<h3 id="组织能力覆盖软硬件全链条">8.2 组织能力覆盖软硬件全链条</h3>
+<p>研发 leader
+简历显示团队覆盖芯片架构、封装、数字后端、芯片设计、芯片验证、CUDA
+兼容、编译器和工具链。组织结构可承接从产品定义到芯片实现、软件适配、客户
+POC 的闭环。</p>
+<p>Fact：</p>
+<table>
+<thead>
+<tr>
+<th>能力</th>
+<th>来源</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>CUDA 兼容及算子库开发</td>
+<td>CV-软件-Cuda兼容及算子库开发</td>
+</tr>
+<tr>
+<td>编译器及工具链</td>
+<td>CV-软件-编译器及工具链</td>
+</tr>
+<tr>
+<td>芯片封装</td>
+<td>CV-芯片-封装</td>
+</tr>
+<tr>
+<td>芯片架构</td>
+<td>CV-芯片-架构</td>
+</tr>
+<tr>
+<td>数字后端</td>
+<td>CV-芯片-数字后端</td>
+</tr>
+<tr>
+<td>芯片设计和验证</td>
+<td>CV-芯片-芯片设计、CV-芯片-芯片验证</td>
+</tr>
+</tbody>
+</table>
+<h3 id="catl-卡位-aidc-核心算力环节">8.3 CATL 卡位 AIDC
+核心算力环节</h3>
+<p>CATL
+在电力、绿电、储能、智算中心和产业客户侧具备资源基础。行云若完成产品交付，可补齐国产算力芯片和推理软件
+Infra 环节，使能源侧、算力侧和需求侧形成连接。</p>
+<p>Fact：</p>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr>
+<th>事实</th>
+<th>来源</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>V4 认为项目对 CATL 的战略价值体现在 AIDC
+产业链补链：上游接入国产算力芯片和推理软件
+Infra，中游结合智算中心、电力、绿电和储能资源，下游通过产业客户和模型企业需求形成算力供给闭环。</td>
+<td>V4</td>
+</tr>
+<tr>
+<td>现场访谈称产业方合作重点为智算中心、电厂、绿电、储能和终端需求。</td>
+<td>现场访谈 V2</td>
+</tr>
+<tr>
+<td>teaser 称公司当前推进 20 亿战略轮和 40 亿财务轮融资，20
+亿轮战略投资不超过 2 亿，只针对清泉资本及个别产业投资人开放，CATL 可领投
+1.5 亿。</td>
+<td>teaser 截图/OCR</td>
+</tr>
+</tbody>
+</table>
+<h2 id="财务融资与估值逻辑">9. 财务、融资与估值逻辑</h2>
+<h3 id="财务阶段">9.1 财务阶段</h3>
+<p>公司处于早期投入阶段，收入规模小，研发和产品化投入大。财务分析以里程碑、资金消耗、量产备货、销售回款和下一轮融资节奏为核心变量。</p>
+<p>Fact：</p>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr>
+<th>事实</th>
+<th>来源</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>teaser 称 2025 年收入 201 万元、净利润 -6429 万元。</td>
+<td>teaser 截图/OCR</td>
+</tr>
+<tr>
+<td>财务尽调覆盖 2024 年、2025 年、2026 年 1 月财务数据。</td>
+<td>财务尽调报告</td>
+</tr>
+<tr>
+<td>财务尽调包含 2027-2028
+销量、销售收入、销售回款、芯片预付款、LPDDR/基板采购账期假设。</td>
+<td>财务尽调报告</td>
+</tr>
+</tbody>
+</table>
+<h3 id="融资阶段">9.2 融资阶段</h3>
+<p>公司已完成多轮早期融资，当前账面现金可支撑短期研发推进。下一阶段融资与芯片开发、流片、工程样片、客户
+POC、小批量交付直接相关。</p>
+<p>Fact：</p>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr>
+<th>事实</th>
+<th>来源</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>teaser 称公司累计融资约 7 亿元，当前账面资金 4.51
+亿元，股东包括峰瑞资本、春华资本、同创伟业、五源资本、聚合资本、创维、中科创星、水木清华基金等。</td>
+<td>teaser 截图/OCR</td>
+</tr>
+<tr>
+<td>teaser 称上一轮 Pre-A 轮融资于 2025 年 9 月确定，近期交割，投后估值
+13.5 亿元。</td>
+<td>teaser 截图/OCR</td>
+</tr>
+<tr>
+<td>财务尽调列示多笔投资款和增资款。</td>
+<td>财务尽调报告</td>
+</tr>
+</tbody>
+</table>
+<h3 id="估值空间">9.3 估值空间</h3>
+<p>估值空间来自三层：当前轮融资定价对应早期芯片项目；寒武纪等国产 AI
+芯片上市公司提供国内资本市场参照；xAI/Tesla AI5 路线提供全球 AI
+原生算力基础设施上限参照。基准估值围绕可验证收入、订单、量产节点和融资条款展开；上限估值围绕技术路线、市场空间和平台稀缺性展开。</p>
+<p>Fact：</p>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr>
+<th>事实</th>
+<th>来源</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>综合材料以 xAI、寒武纪和行云当前估值展示潜在空间。</td>
+<td>行云综合材料_26.1</td>
+</tr>
+<tr>
+<td>teaser 称行云投后估值 13.5 亿元。</td>
+<td>teaser 截图/OCR</td>
+</tr>
+</tbody>
+</table>
+<h2 id="核心风险逻辑">10. 核心风险逻辑</h2>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th>风险</th>
+<th>事实边界</th>
+<th>对投资判断的影响</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>流片与量产</td>
+<td>工程样片性能、功耗、良率、板卡稳定性、封测和批量交付共同决定量产节奏。</td>
+<td>决定公司从产品定义进入真实收入阶段的时间点。</td>
+</tr>
+<tr>
+<td>真实负载性能</td>
+<td>管理层吞吐、TCO、回本周期口径受模型、上下文、并发、精度、软件版本、价格影响。</td>
+<td>决定客户 POC 转订单和估值支撑强度。</td>
+</tr>
+<tr>
+<td>CUDA 与 IP</td>
+<td>深度兼容涉及
+PTX、指令集、微架构行为、库和工具链维护，法律边界影响商业部署合规性。</td>
+<td>决定客户迁移成本和商业部署合规性。</td>
+</tr>
+<tr>
+<td>供应链</td>
+<td>8nm/12nm、LPDDR、封装基板、散热、电源、RMA
+和备件共同影响规模交付。</td>
+<td>决定成本曲线、交付能力和规模化节奏。</td>
+</tr>
+<tr>
+<td>客户商业化</td>
+<td>智谱、Kimi、B站、米哈游、倚维、能源/数据中心伙伴等资源对应不同导入阶段。</td>
+<td>决定收入兑现速度和市场背书质量。</td>
+</tr>
+<tr>
+<td>融资现金流</td>
+<td>芯片研发、流片、工程批、量产备货资金需求大。</td>
+<td>决定公司跨越流片、POC、小批量交付阶段的安全边际。</td>
+</tr>
+</tbody>
+</table>
+<h2 id="v3-生图风格">11. v3 生图风格</h2>
+<ol type="1">
+<li>结论标题，信息密度高，结构图和表格承载核心逻辑。</li>
+<li>主标题颜色 <code>#0F0E9F</code>，整体风格偏 CATL 投资报告。</li>
+<li>每页 2-4 个可见模块：结论标题、灰底判断框、主图/主表、必要的 Fact
+小表。</li>
+<li>可见页不出现本地路径、生成提示、证据分级、流程提示、材料管理说明和非风险页验证动作。</li>
+<li>数字型 Fact
+使用来源页或来源文件进行内部追踪；公司口径和管理层口径在证据表中标注。</li>
+</ol>
+</body>
+</html>

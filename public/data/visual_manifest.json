@@ -11,7 +11,7 @@
     {
       "id": "skill-ui",
       "title": "Skill 沉淀界面",
-      "description": "展示三个 Skill 的输入、输出、阶段和质量门槛。",
+      "description": "展示五个 Skill 的输入、输出、阶段和质量门槛。",
       "group": "workflow",
       "section": "workflow",
       "url": "/visuals/skill-ui.svg"
@@ -111,6 +111,86 @@
       "group": "zq",
       "section": "finance-risk",
       "url": "/artifacts/zq/images/zq-risk-20.png"
+    },
+    {
+      "id": "xy-slide-01",
+      "title": "行云核心逻辑页",
+      "description": "核心逻辑页：行云卡位 AI 原生推理算力，价值来自低成本有效算力缺口。",
+      "group": "xy",
+      "section": "core",
+      "url": "/artifacts/xy/images/xy-slide-01.png"
+    },
+    {
+      "id": "xy-core-01",
+      "title": "行云核心逻辑页",
+      "description": "核心逻辑页，用于收束行云项目判断。",
+      "group": "xy",
+      "section": "core",
+      "url": "/artifacts/xy/images/xy-slide-01.png"
+    },
+    {
+      "id": "xy-industry-03",
+      "title": "行业章节 01：Agent 推理负载变化",
+      "description": "Agent 使推理从短会话进入常驻、多并发、长上下文负载。",
+      "group": "xy",
+      "section": "industry",
+      "url": "/artifacts/xy/images/xy-slide-03.png"
+    },
+    {
+      "id": "xy-industry-04",
+      "title": "行业章节 02：KV Cache 容量约束",
+      "description": "KV Cache 常驻把容量变成推理基础设施的核心约束。",
+      "group": "xy",
+      "section": "industry",
+      "url": "/artifacts/xy/images/xy-slide-04.png"
+    },
+    {
+      "id": "xy-industry-08",
+      "title": "行业章节 03：系统有效吞吐",
+      "description": "推理芯片评价体系从峰值算力转向系统有效吞吐。",
+      "group": "xy",
+      "section": "industry",
+      "url": "/artifacts/xy/images/xy-slide-08.png"
+    },
+    {
+      "id": "xy-company-15",
+      "title": "公司章节 01：真实负载反推硬件",
+      "description": "行云从真实推理负载反推硬件资源配比。",
+      "group": "xy",
+      "section": "company",
+      "url": "/artifacts/xy/images/xy-slide-15.png"
+    },
+    {
+      "id": "xy-company-18",
+      "title": "公司章节 02：PB100/PB200 产品入口",
+      "description": "PB100/PB200 以大显存、标准 PCIe 和 CUDA 兼容形成产品入口。",
+      "group": "xy",
+      "section": "company",
+      "url": "/artifacts/xy/images/xy-slide-18.png"
+    },
+    {
+      "id": "xy-company-21",
+      "title": "公司章节 03：CUDA 兼容迁移门槛",
+      "description": "CUDA 深度兼容降低客户迁移门槛。",
+      "group": "xy",
+      "section": "company",
+      "url": "/artifacts/xy/images/xy-slide-21.png"
+    },
+    {
+      "id": "xy-finance-33",
+      "title": "财务页：收入兑现路径",
+      "description": "早期财务体现芯片研发投入属性，收入兑现取决于量产和客户导入。",
+      "group": "xy",
+      "section": "finance-risk",
+      "url": "/artifacts/xy/images/xy-slide-33.png"
+    },
+    {
+      "id": "xy-risk-36",
+      "title": "风险页：核心风险矩阵",
+      "description": "核心风险集中在流片量产、真实负载、CUDA/IP、供应链、客户商业化和融资现金流。",
+      "group": "xy",
+      "section": "finance-risk",
+      "url": "/artifacts/xy/images/xy-slide-36.png"
     },
     {
       "id": "yhy-slide-01",

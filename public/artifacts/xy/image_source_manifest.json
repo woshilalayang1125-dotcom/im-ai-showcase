@@ -1,0 +1,150 @@
+[
+  {
+    "source": "01_行云卡位AI原生推理算力，价值来自低成本有效算力缺口.png",
+    "file": "xy-slide-01.png"
+  },
+  {
+    "source": "02_需求、模型、芯片三侧同向变化，推理硬件进入资源重配阶段.png",
+    "file": "xy-slide-02.png"
+  },
+  {
+    "source": "03_Agent使推理从短会话进入常驻、多并发、长上下文负载.png",
+    "file": "xy-slide-03.png"
+  },
+  {
+    "source": "04_KVCache常驻把容量变成推理基础设施的核心约束.png",
+    "file": "xy-slide-04.png"
+  },
+  {
+    "source": "05_模型企业共同优化KV和稀疏化，芯片需求转向容量扩容和带宽稀疏化.png",
+    "file": "xy-slide-05.png"
+  },
+  {
+    "source": "06_MoE改变权重与带宽关系，大容量低成本介质进入甜点区.png",
+    "file": "xy-slide-06.png"
+  },
+  {
+    "source": "07_PD分离和MTP使推理集群走向异构资源组织.png",
+    "file": "xy-slide-07.png"
+  },
+  {
+    "source": "08_推理芯片评价体系从峰值算力转向系统有效吞吐.png",
+    "file": "xy-slide-08.png"
+  },
+  {
+    "source": "09_HBM_CoWoS_先进制程路线服务高端需求，成本敏感推理需要第二供给路径.png",
+    "file": "xy-slide-09.png"
+  },
+  {
+    "source": "10_大容量低成本微节点具备重构AI推理硬件形态的机会.png",
+    "file": "xy-slide-10.png"
+  },
+  {
+    "source": "11_上一轮AI芯片玩家的动态揭示同质化_PPAC与商业化困境.png",
+    "file": "xy-slide-11.png"
+  },
+  {
+    "source": "12_上一代推理卡多由训练卡降维而来，存量架构牵引限制LLM适配.png",
+    "file": "xy-slide-12.png"
+  },
+  {
+    "source": "13_内存计算芯片进入新战场，Token成本由容量和带宽共同决定.png",
+    "file": "xy-slide-13.png"
+  },
+  {
+    "source": "14_LLM推理芯片需要在容量、带宽、互联与算力之间做系统级Tradeoff.png",
+    "file": "xy-slide-14.png"
+  },
+  {
+    "source": "15_行云从真实推理负载反推硬件资源配比.png",
+    "file": "xy-slide-15.png"
+  },
+  {
+    "source": "16_LPDDR_未来NAND分层显存形成容量成本优势.png",
+    "file": "xy-slide-16.png"
+  },
+  {
+    "source": "17_成熟制程、标准封装与8nm量产口径共同支撑供给弹性.png",
+    "file": "xy-slide-17.png"
+  },
+  {
+    "source": "18_PB100_PB200以大显存、标准PCIe和CUDA兼容形成产品入口.png",
+    "file": "xy-slide-18.png"
+  },
+  {
+    "source": "19_分布式高性能访存架构把容量、带宽和互联扩展做成硬件端壁垒.png",
+    "file": "xy-slide-19.png"
+  },
+  {
+    "source": "20_单卡双卡本地满血与微节点集群共同打开独特市场入口.png",
+    "file": "xy-slide-20.png"
+  },
+  {
+    "source": "21_CUDA深度兼容降低客户迁移门槛.png",
+    "file": "xy-slide-21.png"
+  },
+  {
+    "source": "22_编译器、算子和profiling工具链把硬件规格转化为可用性能.png",
+    "file": "xy-slide-22.png"
+  },
+  {
+    "source": "23_推理软件Infra组织PD、KV、MoE、MTP和多任务驻留.png",
+    "file": "xy-slide-23.png"
+  },
+  {
+    "source": "24_产品硬件端壁垒来自分布式封装、独立内存通道和Substrate统一互联.png",
+    "file": "xy-slide-24.png"
+  },
+  {
+    "source": "25_产品软件端壁垒来自CUDA层SDK全套工具链与框架接入.png",
+    "file": "xy-slide-25.png"
+  },
+  {
+    "source": "26_CUDA兼容需要顶层设计牵引驱动、运行时、编译器和加速库协同.png",
+    "file": "xy-slide-26.png"
+  },
+  {
+    "source": "27_两代产品分别服务成本优先与质量优先场景，形成商业分层.png",
+    "file": "xy-slide-27.png"
+  },
+  {
+    "source": "28_竞品差异集中在大显存、CUDA迁移和软硬件共定义.png",
+    "file": "xy-slide-28.png"
+  },
+  {
+    "source": "29_褐蚁POC验证本地高质量模型路径.png",
+    "file": "xy-slide-29.png"
+  },
+  {
+    "source": "30_智谱、Kimi与多类产业主体提供早期需求牵引.png",
+    "file": "xy-slide-30.png"
+  },
+  {
+    "source": "31_团队稀缺性来自模型Infra、CUDA、GPU微架构和量产工程组合.png",
+    "file": "xy-slide-31.png"
+  },
+  {
+    "source": "32_CATL可在AIDC中补齐算力芯片与推理软件Infra环节.png",
+    "file": "xy-slide-32.png"
+  },
+  {
+    "source": "33_早期财务体现芯片研发投入属性，收入兑现取决于量产和客户导入.png",
+    "file": "xy-slide-33.png"
+  },
+  {
+    "source": "34_融资节奏与流片、工程样片、量产备货直接相关.png",
+    "file": "xy-slide-34.png"
+  },
+  {
+    "source": "35_估值空间由当前轮定价、国产芯片参照和全球AI原生算力上限共同构成.png",
+    "file": "xy-slide-35.png"
+  },
+  {
+    "source": "36_核心风险集中在流片量产、真实负载、CUDA_IP、供应链、客户商业化和融资现金流.png",
+    "file": "xy-slide-36.png"
+  },
+  {
+    "source": "37_AI-Infra把模型能力转化为可用算力，是推理芯片商业化的系统软件层.png",
+    "file": "xy-slide-37.png"
+  }
+]

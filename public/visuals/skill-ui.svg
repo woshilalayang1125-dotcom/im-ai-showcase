@@ -1,21 +1,74 @@
+<?xml version="1.0" encoding="UTF-8"?>
 <svg xmlns="http://www.w3.org/2000/svg" width="1200" height="720" viewBox="0 0 1200 720">
+  <defs>
+    <style>
+      .title{font:700 30px "Microsoft YaHei",Arial,sans-serif;fill:#111827}
+      .sub{font:16px "Microsoft YaHei",Arial,sans-serif;fill:#667085}
+      .name{font:700 17px "Microsoft YaHei",Arial,sans-serif;fill:#005bbb}
+      .txt{font:14px "Microsoft YaHei",Arial,sans-serif;fill:#344054}
+      .small{font:12px "Microsoft YaHei",Arial,sans-serif;fill:#667085}
+    </style>
+  </defs>
   <rect width="1200" height="720" fill="#f5f7fa"/>
-  <text x="64" y="82" font-family="Microsoft YaHei,Arial" font-size="32" font-weight="700" fill="#111827">三个可复用 AI Skill</text>
-  <g font-family="Microsoft YaHei,Arial">
-    <rect x="64" y="130" width="330" height="460" rx="14" fill="#fff" stroke="#dfe5ee"/>
-    <rect x="434" y="130" width="330" height="460" rx="14" fill="#fff" stroke="#dfe5ee"/>
-    <rect x="804" y="130" width="330" height="460" rx="14" fill="#fff" stroke="#dfe5ee"/>
-    <text x="94" y="190" font-size="24" font-weight="700" fill="#005bbb">Ic Investment Memo Sop</text>
-    <text x="464" y="190" font-size="24" font-weight="700" fill="#005bbb">CATL Codex PPT</text>
-    <text x="834" y="190" font-size="24" font-weight="700" fill="#005bbb">Image2PPT</text>
-    <text x="94" y="250" font-size="18" fill="#344054">把投资逻辑和 datapack</text><text x="94" y="282" font-size="18" fill="#344054">转成 PPT 图片生成指导文件</text>
-    <text x="464" y="250" font-size="18" fill="#344054">逐页生成 CATL 风格</text><text x="464" y="282" font-size="18" fill="#344054">高密度 Slide 图片</text>
-    <text x="834" y="250" font-size="18" fill="#344054">把排序图片高清组装为</text><text x="834" y="282" font-size="18" fill="#344054">16:9 贴图版 PPT</text>
-    <rect x="94" y="350" width="250" height="70" rx="8" fill="#eaf3ff"/><text x="116" y="394" font-size="17" fill="#005bbb">输入：PDF / datapack</text>
-    <rect x="464" y="350" width="250" height="70" rx="8" fill="#eaf3ff"/><text x="486" y="394" font-size="17" fill="#005bbb">输入：生成指导文件</text>
-    <rect x="834" y="350" width="250" height="70" rx="8" fill="#eaf3ff"/><text x="856" y="394" font-size="17" fill="#005bbb">输入：Slide 图片文件夹</text>
-    <text x="94" y="486" font-size="17" fill="#667085">输出：3 个 Markdown 文件</text>
-    <text x="464" y="486" font-size="17" fill="#667085">输出：逐页图片 + manifest</text>
-    <text x="834" y="486" font-size="17" fill="#667085">输出：贴图版 PPTX</text>
+  <rect x="36" y="30" width="1128" height="660" rx="18" fill="#fff" stroke="#dfe5ee"/>
+  <text x="68" y="82" class="title">五个可复用 AI Skill</text>
+  <text x="68" y="118" class="sub">把阶段性投资工作诉求沉淀为可复用能力：从问题预筛、市场竞争到底稿拆页、图片生成和 PPT 组装</text>
+
+  <g>
+    <rect x="68" y="156" width="206" height="404" rx="12" fill="#f8fbff" stroke="#b8d4f2"/>
+    <text x="88" y="194" class="name">AI/AIDC Screening</text>
+    <text x="88" y="236" class="txt">问题清单</text>
+    <text x="88" y="262" class="txt">预期回复</text>
+    <text x="88" y="288" class="txt">DD 优先级</text>
+    <rect x="88" y="338" width="166" height="66" rx="8" fill="#eaf3ff"/>
+    <text x="106" y="378" class="small">输入：BP / 访谈 / 初始材料</text>
+    <text x="88" y="468" class="small">输出：管访问题清单</text>
+    <text x="88" y="496" class="small">问题-可能回答评估</text>
+
+    <rect x="292" y="156" width="206" height="404" rx="12" fill="#fff" stroke="#dfe5ee"/>
+    <text x="312" y="194" class="name">Market Competitive</text>
+    <text x="312" y="236" class="txt">市场边界</text>
+    <text x="312" y="262" class="txt">空间测算</text>
+    <text x="312" y="288" class="txt">竞品 Benchmark</text>
+    <rect x="312" y="338" width="166" height="66" rx="8" fill="#eaf3ff"/>
+    <text x="330" y="378" class="small">输入：公开资料 / datapack</text>
+    <text x="312" y="468" class="small">输出：测算 Excel</text>
+    <text x="312" y="496" class="small">竞争格局底稿</text>
+
+    <rect x="516" y="156" width="206" height="404" rx="12" fill="#fff7ed" stroke="#f59e0b"/>
+    <text x="536" y="194" class="name">Ic Investment Memo Sop</text>
+    <text x="536" y="236" class="txt">投资逻辑框架</text>
+    <text x="536" y="262" class="txt">Slides 页序</text>
+    <text x="536" y="288" class="txt">逐页证据表</text>
+    <rect x="536" y="338" width="166" height="66" rx="8" fill="#fff1d6"/>
+    <text x="554" y="378" class="small">输入：逻辑稿 / datapack</text>
+    <text x="536" y="468" class="small">输出：三份 Markdown</text>
+
+    <rect x="740" y="156" width="206" height="404" rx="12" fill="#ecfdf3" stroke="#12b76a"/>
+    <text x="760" y="194" class="name">CATL Codex PPT</text>
+    <text x="760" y="236" class="txt">逐页生成</text>
+    <text x="760" y="262" class="txt">高密度 Slide</text>
+    <text x="760" y="288" class="txt">视觉迭代</text>
+    <rect x="760" y="338" width="166" height="66" rx="8" fill="#dcfae6"/>
+    <text x="778" y="378" class="small">输入：三份 Markdown</text>
+    <text x="760" y="468" class="small">输出：Slide 图片</text>
+    <text x="760" y="496" class="small">页面 manifest</text>
+
+    <rect x="964" y="156" width="168" height="404" rx="12" fill="#fff" stroke="#dfe5ee"/>
+    <text x="984" y="194" class="name">Image2PPT</text>
+    <text x="984" y="236" class="txt">图片排序</text>
+    <text x="984" y="262" class="txt">高清贴图</text>
+    <text x="984" y="288" class="txt">PPTX 组装</text>
+    <rect x="984" y="338" width="128" height="66" rx="8" fill="#eaf3ff"/>
+    <text x="1000" y="378" class="small">输入：Slide 图</text>
+    <text x="984" y="468" class="small">输出：贴图版 PPT</text>
   </g>
+
+  <g stroke="#98a2b3" stroke-width="3" fill="none" marker-end="url(#arrow)">
+    <path d="M274 358h18"/>
+    <path d="M498 358h18"/>
+    <path d="M722 358h18"/>
+    <path d="M946 358h18"/>
+  </g>
+  <defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0l10 5-10 5z" fill="#98a2b3"/></marker></defs>
 </svg>
